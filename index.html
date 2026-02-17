@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kübra Bayrak</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#e9e6df;
+color:#1e2a38;
+font-family:'Inter', sans-serif;
+overflow-x:hidden;
+}
+
+/* RIPPLE */
+.ripple{
+position:fixed;
+border-radius:50%;
+border:2px solid rgba(200,40,40,0.6);
+transform:translate(-50%,-50%);
+animation:rippleAnim 0.6s ease-out;
+pointer-events:none;
+z-index:9999;
+}
+
+@keyframes rippleAnim{
+0%{width:0;height:0;opacity:0.8;}
+100%{width:220px;height:220px;opacity:0;}
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.name{
+font-family:'Playfair Display', serif;
+font-size:72px;
+letter-spacing:2px;
+}
+
+.role{
+margin-top:15px;
+font-size:18px;
+letter-spacing:3px;
+opacity:0.7;
+}
+
+/* MENU */
+.menu{
+position:fixed;
+top:30px;
+right:40px;
+display:flex;
+gap:25px;
+font-size:14px;
+}
+
+.menu a{
+text-decoration:none;
+color:#1e2a38;
+position:relative;
+}
+
+.menu a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-4px;
+width:0%;
+height:2px;
+background:#c62828;
+transition:0.3s;
+}
+
+.menu a:hover::after{
+width:100%;
+}
+
+/* SECTION */
+.section{
+max-width:1100px;
+margin:140px auto;
+padding:0 40px;
+}
+
+.title{
+font-family:'Playfair Display', serif;
+font-size:44px;
+margin-bottom:40px;
+}
+
+.text{
+max-width:650px;
+line-height:1.7;
+opacity:0.85;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:40px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:18px;
+box-shadow:0 15px 40px rgba(0,0,0,0.07);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 25px 60px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:14px 28px;
+border-radius:30px;
+background:#1e2a38;
+color:white;
+text-decoration:none;
+font-size:14px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#c62828;
+}
+
+footer{
+text-align:center;
+padding:60px;
+opacity:0.5;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu">
+<a href="#hakkimda">Hakkımda</a>
+<a href="#beceriler">Beceriler</a>
+<a href="#cv">CV</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="name">Kübra Bayrak</div>
+<div class="role">Grafik Tasarımcı</div>
+</section>
+
+<!-- HAKKIMDA -->
+<section id="hakkimda" class="section">
+<div class="title">Hakkımda</div>
+<div class="text">
+12 Şubat 2000 Bursa doğumluyum. Grafik tasarım, yalnızca bir meslek değil; 
+aynı zamanda düşüncelerimi ve hislerimi görsel bir dil ile ifade edebildiğim bir alan. 
+Görsellerle hikaye anlatmak, karmaşık fikirleri sadeleştirmek ve izleyicide iz bırakmak için bu alanı seçtim.
+</div>
+</section>
+
+<!-- BECERİLER -->
+<section id="beceriler" class="section">
+<div class="title">Beceriler</div>
+
+<div class="grid">
+<div class="card">Photoshop — İleri Düzey</div>
+<div class="card">Illustrator — İleri Düzey</div>
+<div class="card">After Effects — Orta Düzey</div>
+<div class="card">Blender — Orta Düzey</div>
+<div class="card">InDesign — Temel Düzey</div>
+<div class="card">İngilizce — B1</div>
+</div>
+
+</section>
+
+<!-- CV -->
+<section id="cv" class="section">
+<div class="title">CV & Portfolyo</div>
+
+<div class="text">
+CV ve portfolyo dosyamı buradan görüntüleyebilir veya indirebilirsiniz.
+</div>
+
+<a class="btn" href="kubra-bayrak-cv.pdf" target="_blank">
+CV PDF Aç
+</a>
+
+</section>
+
+<footer>
+© 2026 Kübra Bayrak
+</footer>
+
+<script>
+
+/* RIPPLE */
+document.addEventListener("click",function(e){
+
+let ripple=document.createElement("div");
+ripple.className="ripple";
+
+ripple.style.left=e.clientX+"px";
+ripple.style.top=e.clientY+"px";
+
+document.body.appendChild(ripple);
+
+setTimeout(()=>{ ripple.remove(); },600);
+
+});
+
+</script>
+
+</body>
+</html>
